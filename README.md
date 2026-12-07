@@ -1,13 +1,16 @@
-# Yorunote 番剧评分
+# Anime Toolkit
 
-AniList、IMDb、Bangumi 多来源评分，支持区分作品及单集、按时段查看、分页、缓存及榜单 PNG 导出。中文译名匹配使用 Bangumi 数据和 OpenCC，图片资源由本地后端代理。
+番剧制作和评分共用一套数据接入与浏览器图片导出能力。
+
+- [制作站](docs/studio.md)支持番剧分档、追番统计、自动评语、喜好表和 PNG 导出。
+- [番剧评分](docs/rankings.md)支持 AniList、IMDb 与 Bangumi，包含中文片名匹配、SQLite 快照、分页和榜单图片导出。
 
 ## 使用
 
-将 `public/` 与 `server/` 合到图文站核心，随核心安装 `bangumi-data`、`opencc-js` 和数据库迁移。评分界面由 `GET /api/anime-rankings` 对应的站点路由提供数据，源和时段由网页控制。`rankingImageBlob(entries, options)` 可在浏览器中独立生成 PNG。动态背景可装配像素街景模块。
+将本仓库克隆到 [blog-core](https://github.com/loikura/blog-core) 同级目录。在 blog-core 运行 `node assemble.mjs` 安装各模块，再安装依赖并启动。SQLite 迁移随主站启动执行。
 
-实时数据需要相关服务可访问，SQLite 会保留已同步榜单。上游数据、节目海报、IMDb 下载文件及数据集条款由相应供应方维护。
+打开 `/studio` 使用制作站，打开 `/ratings` 查看番剧评分。评分同步需要访问上游服务，当上游暂不可达时网页可以继续读取已有快照。可选的 [像素街景](https://github.com/loikura/pixel-street) 为评分页面提供背景动效。
 
 ## 许可
 
-原创代码采用 [MIT](LICENSE)，允许使用、修改和再分发。第三方依赖及另行下载的素材按各自许可使用。
+原创代码采用 [MIT](LICENSE)。数据、依赖及素材各自遵循其上游许可。

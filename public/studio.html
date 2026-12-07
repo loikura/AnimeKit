@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <style>html{background:#0b101d;color-scheme:dark}html[data-route-cut="loading"]::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#030305}</style>
+  <script src="/route.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101d">
+  <title>制作站 · オタクのひみつきち</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site-dock.css">
+  <script type="module" src="/site-dock.js"></script>
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+  <script type="module" src="/pet-widget.js"></script>
+</head>
+<body class="studio-document">
+<div class="site-header-reveal">
+  <button class="site-header-edge" type="button" aria-label="显示顶部工具栏" aria-controls="site-toolbar" aria-expanded="false"></button>
+<header class="site-header" id="site-toolbar" inert>
+  <div class="shell header-inner">
+    <a class="brand" href="/#top" data-route aria-label="オタクのひみつきち首页"><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+    <div class="header-actions">
+      <button class="manage-button" id="manage" type="button"><span id="manage-label">站长入口</span></button>
+    </div>
+  </div>
+</header>
+</div>
+<div class="site-dock">
+  <div class="site-dock-paper">
+    <button class="site-dock-tab" type="button" aria-controls="site-dock-links" aria-expanded="false">导航</button>
+    <nav class="site-dock-links" id="site-dock-links" aria-label="主导航" inert>
+      <a href="/#top" data-route>首页</a>
+      <a href="/collection" data-route>动漫碎碎念</a>
+      <a href="/screening" data-route>放映室</a>
+      <a href="/studio" data-route aria-current="page">制作站</a>
+      <a href="/ratings" data-route>番剧评分</a>
+      <a href="/timeline" data-route>时间线</a>
+      <a href="/about" data-route>关于小站</a>
+      <button class="site-dock-tools" type="button" id="site-dock-tools" aria-controls="site-toolbar">站点工具</button>
+    </nav>
+  </div>
+</div>
+<main class="studio shell" aria-labelledby="studio-title">
+  <header class="studio-toolbar">
+    <h1 id="studio-title">制作站</h1>
+    <nav class="studio-modes" aria-label="制作工具">
+      <button type="button" data-mode="rank" aria-pressed="true">从夯到拉</button>
+      <button type="button" data-mode="watch" aria-pressed="false">追番档案</button>
+      <button type="button" data-mode="favorites" aria-pressed="false">动画喜好表</button>
+    </nav>
+    <div class="studio-actions">
+      <button type="button" class="outline" id="studio-save" disabled>保存工作台</button>
+      <button type="button" class="primary" id="studio-export" disabled>导出 PNG</button>
+    </div>
+  </header>
+  <p id="studio-status" class="studio-status" role="status">从站长入口登录后开始编辑。</p>
+  <div class="studio-workbench">
+    <aside class="studio-panel studio-library" aria-labelledby="studio-library-title">
+      <div class="studio-panel-head"><h2 id="studio-library-title">素材</h2><button type="button" class="outline" id="studio-add" hidden>＋ 新增记录</button></div>
+      <div id="studio-library"></div>
+    </aside>
+    <section class="studio-stage" aria-label="画布预览">
+      <div class="studio-mat"><article id="studio-paper" class="studio-paper" aria-label="制作预览"></article></div>
+    </section>
+    <aside class="studio-panel studio-inspector" aria-labelledby="studio-inspector-title">
+      <div class="studio-panel-head"><h2 id="studio-inspector-title">属性</h2></div>
+      <div id="studio-properties"></div>
+      <div id="studio-inspector"></div>
+    </aside>
+  </div>
+</main>
+<footer><div class="shell footer-inner">
+  <a class="brand" href="/#top" data-route><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+  <ul class="site-source-links" aria-label="素材来源"></ul>
+</div></footer>
+  <dialog id="studio-leave" class="studio-leave" aria-labelledby="studio-leave-title" aria-describedby="studio-leave-description">
+    <div class="studio-cat-ears" aria-hidden="true"><span></span><span></span></div>
+    <div class="studio-cat-face">
+      <button type="button" class="close studio-cat-close" data-close aria-label="关闭提示并继续编辑" autofocus>×</button>
+      <div class="studio-cat-mark" aria-hidden="true"></div>
+      <h2 id="studio-leave-title">工作台还没保存</h2>
+      <p id="studio-leave-description">保存改动后离开？选择取消会直接离开。</p>
+      <p id="studio-leave-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary" id="studio-leave-save">保存</button>
+        <button type="button" class="outline" id="studio-leave-cancel">取消</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="studio-output" id="studio-output" aria-labelledby="studio-output-title">
+    <div class="dialog-heading"><h2 id="studio-output-title">成图预览</h2><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+    <img id="studio-output-image" alt="导出的画布">
+    <div class="dialog-actions"><a class="primary" id="studio-download" download>下载 PNG</a></div>
+  </dialog>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-heading"><h2 id="login-title">站长入口</h2><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+      <label>后台访问密钥<input id="key" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">进入后台</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
