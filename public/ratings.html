@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <style>html{background:#0b101d;color-scheme:dark}html[data-route-cut="loading"]::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#030305}</style>
+  <script src="/route.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101d">
+  <title>番剧评分 · オタクのひみつきち</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site-dock.css">
+  <script type="module" src="/site-dock.js"></script>
+  <link rel="stylesheet" href="/ratings.css?v=20261207.10">
+  <script type="module" src="/ratings-pixel-street.js?v=20261207.13"></script>
+  <script type="module" src="/ratings.js?v=20261206.3"></script>
+  <script type="module" src="/pet-widget.js"></script>
+</head>
+<body class="ratings-document">
+<div class="site-header-reveal">
+  <button class="site-header-edge" type="button" aria-label="显示顶部工具栏" aria-controls="site-toolbar" aria-expanded="false"></button>
+<header class="site-header" id="site-toolbar" inert>
+  <div class="shell header-inner">
+    <a class="brand" href="/#top" data-route aria-label="オタクのひみつきち首页"><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+    <div class="header-actions">
+      <button class="manage-button" id="manage" type="button"><span id="manage-label">站长入口</span></button>
+    </div>
+  </div>
+</header>
+</div>
+<div class="site-dock">
+  <div class="site-dock-paper">
+    <button class="site-dock-tab" type="button" aria-controls="site-dock-links" aria-expanded="false">导航</button>
+    <nav class="site-dock-links" id="site-dock-links" aria-label="主导航" inert>
+      <a href="/#top" data-route>首页</a>
+      <a href="/collection" data-route>动漫碎碎念</a>
+      <a href="/screening" data-route>放映室</a>
+      <a href="/studio" data-route>制作站</a>
+      <a href="/ratings" data-route aria-current="page">番剧评分</a>
+      <a href="/timeline" data-route>时间线</a>
+      <a href="/about" data-route>关于小站</a>
+      <button class="site-dock-tools" type="button" id="site-dock-tools" aria-controls="site-toolbar">站点工具</button>
+    </nav>
+  </div>
+</div>
+<main class="shell ratings-page" aria-label="番剧评分">
+  <header class="ratings-heading">
+    <label class="ratings-source-picker" for="ratings-source">
+      评分来源
+      <select id="ratings-source">
+        <option value="anilist">AniList</option>
+        <option value="imdb">IMDb</option>
+        <option value="bangumi">Bangumi 番组计划</option>
+      </select>
+    </label>
+    <div class="ratings-actions">
+      <button class="outline" id="ratings-refresh" type="button">检查更新</button>
+      <button class="primary" id="ratings-export" type="button" disabled>导出图片</button>
+    </div>
+  </header>
+  <p class="ratings-latest" id="ratings-latest" hidden>最新评分</p>
+  <nav class="ratings-periods ratings-episode-tabs" id="ratings-imdb-tabs" aria-label="IMDb 评分类型" hidden>
+    <a href="?source=imdb&view=latest" data-period="latest" aria-current="page">最新作品</a>
+    <a href="?source=imdb&view=episodes" data-period="episodes">最新单集</a>
+  </nav>
+  <nav class="ratings-periods" id="ratings-periods" aria-label="排行榜时段">
+    <a href="?period=year" data-period="year" aria-current="page">年度榜</a>
+    <a href="?period=month" data-period="month">月度榜</a>
+    <a href="?period=week" data-period="week">周榜</a>
+    <a href="?period=day" data-period="day">日榜</a>
+  </nav>
+  <div class="ratings-information">
+    <p id="ratings-range"></p>
+    <p id="ratings-status" role="status">正在读取排行榜…</p>
+  </div>
+  <div class="ratings-night-market" aria-hidden="true">
+    <img src="/media/ratings-market/far-buildings.png" alt="" width="256" height="192" fetchpriority="high">
+    <canvas width="360" height="224"></canvas>
+  </div>
+  <p class="ratings-empty" id="ratings-empty" hidden>这个时段暂无已评分作品。</p>
+  <ol class="ratings-feed" id="ratings-feed" tabindex="-1" aria-label="番剧名次" aria-busy="true"></ol>
+  <nav class="ratings-pages" id="ratings-pages" aria-label="排行榜分页" hidden></nav>
+  <template id="rating-card">
+    <li>
+      <a class="rating-card" target="_blank" rel="noopener noreferrer">
+        <img class="rating-still" alt="" decoding="async" width="1280" height="720">
+        <div class="rating-copy">
+          <span class="rating-place"></span>
+          <div class="rating-title">
+            <h2></h2>
+            <div class="rating-meta" hidden>
+              <span class="rating-episode" hidden></span>
+              <time class="rating-date"></time>
+            </div>
+          </div>
+        </div>
+        <div class="rating-summary">
+          <p class="rating-value"><span class="rating-star" aria-hidden="true">★</span><strong></strong><span class="rating-max">/10</span></p>
+          <p class="rating-votes"></p>
+        </div>
+      </a>
+    </li>
+  </template>
+  <p class="ratings-sources">
+    <a id="ratings-score-source" href="https://anilist.co/search/anime" target="_blank" rel="noopener noreferrer">评分 · AniList</a>
+    <a id="ratings-catalog-source" href="https://anilist.co/search/anime" target="_blank" rel="noopener noreferrer">播出日程及图源 · AniList</a>
+    <a id="ratings-imdb-mapping" href="https://github.com/Fribb/anime-lists" target="_blank" rel="noopener noreferrer" hidden>IMDb 条目匹配 · Fribb</a>
+    <a href="https://github.com/bangumi-data/bangumi-data" target="_blank" rel="noopener noreferrer">中文片名 · bangumi-data</a>
+  </p>
+  <dialog id="ratings-export-dialog" aria-labelledby="ratings-export-title">
+    <form id="ratings-export-form">
+      <div class="dialog-heading">
+        <h2 id="ratings-export-title">导出排行榜</h2>
+        <button type="button" class="close" data-close aria-label="关闭">×</button>
+      </div>
+      <p id="ratings-export-period"></p>
+      <label class="ratings-limit">导出前 <input id="ratings-export-limit" name="limit" type="number" min="1" max="30" step="1" inputmode="numeric" required> 条</label>
+      <p class="form-error" id="ratings-export-message" role="status"></p>
+      <div class="dialog-actions">
+        <a class="outline" id="ratings-export-link" hidden>手动下载</a>
+        <button class="primary" type="submit">下载 PNG</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+<footer><div class="shell footer-inner">
+  <a class="brand" href="/#top" data-route><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+  <ul class="site-source-links" aria-label="素材来源">
+    <li><a href="https://opengameart.org/content/cyberpunk-street-environment" target="_blank" rel="noopener noreferrer">街景 · Ansimuz</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>)</li>
+    <li><a href="https://opengameart.org/content/ten-unique-vending-machines-100px-with-variations-and-snacks" target="_blank" rel="noopener noreferrer">售货机 · mhatfield</a> (CC0)</li>
+  </ul>
+</div></footer>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-heading"><h2 id="login-title">站长入口</h2><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+      <label>后台访问密钥<input id="key" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">进入后台</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
