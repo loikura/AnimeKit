@@ -36,9 +36,13 @@ export function watchStats(records) {
   for (const record of records) {
     const index = genres.indexOf(record.genre);
     if (index >= 0) counts[index]++;
-    episodes += record.episodes;
-    minutes += record.episodes * record.minutes;
-    if (record.year && record.episodes > 0) years.set(record.year, (years.get(record.year) ?? 0) + 1);
+    const watched = Number(record.episodes);
+    if (!Number.isFinite(watched) || watched <= 0) continue;
+    episodes += watched;
+    const duration = Number(record.minutes);
+    if (Number.isFinite(duration) && duration > 0) minutes += watched * duration;
+    const year = Number(record.year);
+    if (Number.isInteger(year) && year > 0) years.set(year, (years.get(year) ?? 0) + 1);
   }
   const most = [...years].sort(([yearA, countA], [yearB, countB]) => countB - countA || yearB - yearA)[0]?.[0];
   return { counts, cards: [
